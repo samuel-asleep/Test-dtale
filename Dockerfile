@@ -23,4 +23,4 @@ WORKDIR /home/dtaleuser
 
 EXPOSE 4000
 
-CMD sh -lc "dtale --host 0.0.0.0 --port ${PORT}"
+CMD sh -lc "dtale --auth --host 0.0.0.0 --port ${PORT}"
