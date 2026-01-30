@@ -1,6 +1,6 @@
 FROM python:3.10-slim
 
-ENV PYTHONDONTWRITEBYTEBYTECODE=1 \
+ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PORT=4000
 
@@ -8,10 +8,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \
   && rm -rf /var/lib/apt/lists/*
 
-# dtale 3.10.0 + Dash pinned to 2.x to avoid dash_colorscales breakage
+# Install dtale 3.10.0 + pin Dash to 2.x + add dash-daq (fixes missing async-slider.js)
 RUN pip install --no-cache-dir \
     dtale==3.10.0 \
     "dash==2.18.2" \
+    "dash-daq==0.6.0" \
     pandas \
     flask \
     itsdangerous
@@ -22,5 +23,4 @@ WORKDIR /home/dtaleuser
 
 EXPOSE 4000
 
-# dtale 3.10.0 supports --host/--port
 CMD sh -lc "dtale --host 0.0.0.0 --port ${PORT}"
